@@ -1,0 +1,49 @@
+############################
+#     INTELLIJ IDEA       #
+############################
+.idea/
+*.iml
+out/
+
+############################
+#        JAVA JARS        #
+############################
+*.jar
+jars/
+
+############################
+#       OS TRASH          #
+############################
+.DS_Store
+
+############################
+#        EDITORS          #
+############################
+.vscode/
+
+############################
+#   ECLIPSE / NETBEANS    #
+############################
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+nbproject/
+
+############################
+#     SENSITIVE FILES     #
+############################
+src/config.properties
+
+############################
+#     LOCAL TEST FILES    #
+############################
+respuesta.json
