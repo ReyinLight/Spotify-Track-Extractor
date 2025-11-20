@@ -93,12 +93,6 @@ public class Main {
                     .sorted(Comparator.comparing(Track::getPopularity).reversed())
                     .forEach(t -> System.out.println(t.getName() + " - Rating " + t.getPopularity()));
 
-            albumIds.stream()
-                    .flatMap(album -> album.getItems().stream())
-                    .sorted(Comparator.comparing(Track::getPopularity).reversed())
-                    .forEach(t -> System.out.println(t.getName() + " - Rating " + t.getPopularity()));
-
-
 
         } catch (Exception e) {
             e.printStackTrace();
