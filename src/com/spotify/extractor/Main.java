@@ -9,7 +9,9 @@ import com.spotify.extractor.models.Album;
 import com.spotify.extractor.models.Track;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) {
@@ -24,7 +26,7 @@ public class Main {
             );
 
             String token = auth.generateToken();
-            System.out.println("TOKEN OBTENIDO");
+
 
 
             // -----------------------------
@@ -32,6 +34,7 @@ public class Main {
             // -----------------------------
             SpotifySearch search = new SpotifySearch();
             String artistId = search.searchArtistId(token, "If These Trees Could Talk");
+
 
             System.out.println("\nARTIST ID:");
             System.out.println(artistId);
@@ -59,23 +62,42 @@ public class Main {
                 album.setItems(tracks.getTracksFromAlbum(token, album.getId()));
             }
 
+            // 5. Sacar popularidad
+
+            tracks.obtenerPopularidad(token,
+                    albumIds.stream()
+                    .flatMap(album -> album.getItems().stream())
+                    .collect(Collectors.toList()));
+
 
             // -----------------------------
-            // 5. RESULTADOS
+            // 0. RESULTADOS
             // -----------------------------
             long totalTracks = albumIds.stream()
                     .flatMap(a -> a.getItems().stream())
                     .count();
-            System.out.println("\nTOTAL TRACKS ENCONTRADAS: " + totalTracks);
+            System.out.println("\nTOTAL TRACKS ENCONTRADAS: " + totalTracks +"\n");
 
             // (solo para verificar)
             for (Album album : albumIds) {
                 System.out.println(album.getName());
                 for (Track track : album.getItems()) {
-                    System.out.println(track.toString());
+                    System.out.println(track.toString() + " - Rating : " + track.getPopularity());
                 }
                 System.out.println();
             }
+
+            System.out.println("\n\nPOPULARIDAD\n");
+            albumIds.stream()
+                    .flatMap(album -> album.getItems().stream())
+                    .sorted(Comparator.comparing(Track::getPopularity).reversed())
+                    .forEach(t -> System.out.println(t.getName() + " - Rating " + t.getPopularity()));
+
+            albumIds.stream()
+                    .flatMap(album -> album.getItems().stream())
+                    .sorted(Comparator.comparing(Track::getPopularity).reversed())
+                    .forEach(t -> System.out.println(t.getName() + " - Rating " + t.getPopularity()));
+
 
 
         } catch (Exception e) {

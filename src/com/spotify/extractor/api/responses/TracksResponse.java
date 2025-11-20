@@ -8,6 +8,16 @@ public class TracksResponse {
 
     List<Track> items;
 
+    public List<Track> getTracks() {
+        return tracks;
+    }
+
+    public void setTracks(List<Track> tracks) {
+        this.tracks = tracks;
+    }
+
+    List<Track> tracks;
+
     public List<Track> getItems() {
         return items;
     }
